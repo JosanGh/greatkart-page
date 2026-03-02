@@ -23,7 +23,7 @@
 
 <div class="row">
 	<aside class="col-md-3">
-		
+
 <div class="card">
 	<article class="filter-group">
 		<header class="card-header">
@@ -34,7 +34,7 @@
 		</header>
 		<div class="filter-content collapse show" id="collapse_1" style="">
 			<div class="card-body">
-				
+
 				<ul class="list-menu">
 					<li><a href="{% url 'store' %}">All Products</a></li>
 					{% for category in links %}
@@ -76,7 +76,7 @@
 		</div><!-- card-body.// -->
 		</div>
 	</article> <!-- filter-group .// -->
-	
+
 	<article class="filter-group">
 		<header class="card-header">
 			<a href="#" data-toggle="collapse" data-target="#collapse_3" aria-expanded="true" class="">
@@ -86,7 +86,7 @@
 		</header>
 		<div class="filter-content collapse show" id="collapse_3" style="">
 			<div class="card-body">
-				
+
 				<div class="form-row">
 				<div class="form-group col-md-6">
 				  <label>Min</label>
@@ -118,7 +118,7 @@
 			</div><!-- card-body.// -->
 		</div>
 	</article> <!-- filter-group .// -->
-	
+
 </div> <!-- card.// -->
 
 	</aside> <!-- col.// -->
@@ -127,7 +127,7 @@
 <header class="border-bottom mb-4 pb-3">
 		<div class="form-inline">
 			<span class="mr-md-auto"><b>{{ product_count }}</b> Items found </span>
-			
+
 		</div>
 </header><!-- sect-heading -->
 
@@ -137,16 +137,16 @@
 	<div class="col-md-4">
 		<figure class="card card-product-grid">
 			<div class="img-wrap">
-				
+
 				<a href="{{ product.get_url }}"><img src="{{ product.image.url }}" alt="Product Image"></a>
-				
+
 			</div> <!-- img-wrap.// -->
 			<figcaption class="info-wrap">
 				<div class="fix-height">
 					<a href="{{ product.get_url }}" class="title">{{ product.name }}</a>
 					<div class="price-wrap mt-2">
 						<span class="price">${{ product.price }}</span>
-						
+
 					</div> <!-- price-wrap.// -->
 				</div>
 				<a href="{{ product.get_url }}" class="btn btn-block btn-primary">View Details </a>

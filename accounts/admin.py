@@ -10,7 +10,7 @@ class AccountAdmin(UserAdmin):
     search_fields = ('email', 'first_name', 'last_name', 'username')
     readonly_fields = ('date_joined', 'last_login', 'password')
     ordering = ('email',)
-    
+
     filter_horizontal = ()
     list_filter = ()
     fieldsets = ()

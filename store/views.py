@@ -1,10 +1,13 @@
 from urllib import request
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import redirect, render, get_object_or_404
 from django.db.models import Q
 from carts.views import _cart_id, CartItem
 from category.models import Category
-from .models import Product
+from .models import Product, ReviewRating, ProductGallery
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from .forms import ReviewForm
+from django.contrib import messages
+from orders.models import OrderProduct
 
 
 # Create your views here.
@@ -39,9 +42,29 @@ def product_detail(request, category_slug, product_slug):
         in_cart = CartItem.objects.filter(cart__cart_id=_cart_id(request), product=single_product).exists()
     except Exception as e:
         raise e
+
+    if request.user.is_authenticated:
+        try: #check whether the user has purchase the product before submiting a review
+           orderproduct = OrderProduct.objects.filter(user=request.user, product_id=single_product.id).exists()
+        except OrderProduct.DoesNotExist:
+            orderproduct = None
+    else:
+        orderproduct = None
+
+
+    # Get the reviews
+    reviews = ReviewRating.objects.filter(product_id=single_product.id, status=True)
+
+
+    # Get the product gallery
+    product_gallery = ProductGallery.objects.filter(product_id=single_product.id)
+
     context = {
         'single_product': single_product,
         'in_cart': in_cart,
+        'orderproduct': orderproduct,
+        'reviews': reviews,
+        'product_gallery': product_gallery,
     }
     return render(request, 'store/product_detail.html', context)
 
@@ -57,3 +80,27 @@ def search(request):
         'product_count': product_count,
     }
     return render(request, 'store/store.html', context)
+
+# Reviews Submit
+def submit_review(request, product_id):
+    url = request.META.get('HTTP_REFERER') # Since we are store the site reviews url we store the url in the url variable so we can redirect the same pay with the rating
+    if request.method == 'POST':
+        try:
+            reviews = ReviewRating.objects.get(user__id=request.user.id, product__id=product_id)
+            form = ReviewForm(request.POST, instance=reviews) # Instance was pass in the argument because we want to update if there is already rewiew
+            form.save()
+            messages.success(request, 'Thank you! Your rewiew has been updated.')
+            return redirect(url)
+        except ReviewRating.DoesNotExist: #Then create if does not exist
+            form = ReviewForm(request.POST)
+            if form.is_valid():
+                data = ReviewRating()
+                data.subject = form.cleaned_data['subject']
+                data.rating = form.cleaned_data['rating']
+                data.review = form.cleaned_data['review']
+                data.ip = request.META.get('REMOTE_ADDR')
+                data.product_id = product_id
+                data.user_id = request.user.id
+                data.save()
+                messages.success(request, 'Thank you! Your rewiew has been submitted')
+                return redirect(url)

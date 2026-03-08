@@ -102,15 +102,12 @@
 			<p class="text-center mb-3">
 				<img src="{% static 'images/misc/payments.png' %}" height="26">
 			</p>
-			<a href="{% url 'checkout' %}" onclick="getCookie();" class="btn btn-primary btn-block"> Make Payment </a>
+			<button onclick="makePayment()" class="btn btn-primary btn-block"> Make Payment </button>
             <div id="paypal-button-container">
                 <!-- PayPal Button here -->
             </div>
 		</div> <!-- card-body.// -->
 		</div> <!-- card.// -->
-        <div id="paypal-button-container">
-            <!-- PayPal Button here -->
-        </div>
 
 </aside> <!-- col.// -->
 
@@ -194,6 +191,5 @@
 
     }).render('#paypal-button-container');
 </script>
-
 
 {% endblock %}
